@@ -1,0 +1,1150 @@
+:root {
+    --bg-warm: #fdfaf6;      /* Beige sable très clair */
+    --card-bg: #ffffff;      /* Blanc pur pour les cartes */
+    --accent: #8e44ad;       /* Ton violet pour les détails */
+    --text-main: #1a1a1a;    /* Anthracite pour la lisibilité */
+    --text-sub: #636e72;     /* Gris doux pour les descriptions */
+    --border: #ece8e1;       /* Bordure beige un peu plus foncée */
+    --shadow: 0 10px 30px rgba(166, 124, 82, 0.05);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
+body { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    background: var(--bg-warm); 
+    color: var(--text-main); 
+    line-height: 1.6; 
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* NAVIGATION */
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px 5%; 
+    background: rgba(253, 250, 246, 0.85); 
+    backdrop-filter: blur(10px); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 800; font-size: 1.3rem; color: var(--text-main); }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--text-sub); font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-btn-contact { 
+    background: var(--text-main); 
+    color: white !important; 
+    padding: 10px 22px; 
+    border-radius: 8px; 
+    font-weight: 600;
+}
+
+/* HERO SECTION (HEAD) */
+.hero { padding: 100px 0; }
+.hero-content { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    align-items: center; 
+    gap: 60px; 
+}
+.status-badge { 
+    display: inline-flex; 
+    align-items: center; 
+    background: var(--card-bg); 
+    padding: 8px 16px; 
+    border-radius: 50px; 
+    font-size: 0.8rem; 
+    color: var(--text-sub); 
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+.dot { height: 8px; width: 8px; background: #00b894; border-radius: 50%; margin-right: 10px; }
+
+h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; color: var(--text-main); }
+.hero-description { font-size: 1.2rem; color: var(--text-sub); margin-bottom: 35px; max-width: 500px; }
+.hero-actions { display: flex; gap: 15px; }
+.btn-primary { 
+    background: var(--accent); 
+    color: white; 
+    padding: 16px 32px; 
+    border-radius: 12px; 
+    font-weight: 700; 
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(142, 68, 173, 0.2);
+}
+.btn-secondary { 
+    background: white;
+    border: 1px solid var(--border); 
+    color: var(--text-main); 
+    padding: 16px 32px; 
+    border-radius: 12px; 
+    text-decoration: none; 
+    font-weight: 600; 
+}
+
+.image-wrapper { position: relative; width: 380px; height: 380px; }
+.image-wrapper img { 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 40px; 
+    object-fit: cover; 
+    position: relative; 
+    z-index: 2; 
+    border: 8px solid white;
+    box-shadow: var(--shadow);
+}
+
+/* SECTION BIO */
+.about-text { text-align: center; max-width: 800px; margin: 0 auto 60px; }
+.passion-question { font-weight: 800; color: var(--accent); font-size: 1.6rem; margin-bottom: 15px; }
+.professional-text { color: var(--text-sub); border-top: 1px solid var(--border); padding-top: 30px; }
+
+/* GRIDS & CARDS */
+.section-title { font-size: 2.2rem; text-align: center; margin-bottom: 50px; }
+.features-grid, .tools-grid, .projects-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px; 
+}
+.feature-card, .tool-box, .project-card { 
+    background: var(--card-bg); 
+    padding: 40px 30px; 
+    border-radius: 30px; 
+    border: 1px solid var(--border);
+    transition: 0.4s ease;
+}
+.feature-card:hover, .tool-box:hover, .project-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+}
+
+/* TOOLS */
+.tool-header { display: flex; justify-content: center; gap: 20px; margin-bottom: 25px; }
+.tool-logo { width: 50px; height: 50px; object-fit: contain; }
+
+/* PROJECTS */
+.project-card { padding: 0; overflow: hidden; }
+.project-img { width: 100%; height: 250px; object-fit: cover; transition: 0.5s; }
+.project-card:hover .project-img { transform: scale(1.05); }
+.project-info { padding: 30px; }
+.category { color: var(--accent); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* FOOTER */
+footer { background: #1a1a1a; color: white; padding: 100px 0 50px; text-align: center; border-radius: 50px 50px 0 0; }
+footer h2 { color: white; font-size: 2.5rem; margin-bottom: 15px; }
+.contact-links { display: flex; justify-content: center; gap: 20px; margin: 40px 0; }
+.contact-item { padding: 18px 40px; border-radius: 15px; text-decoration: none; color: white; font-weight: 700; transition: 0.3s; }
+.email-btn { background: var(--accent); }
+.linkedin-btn { background: #0077b5; }
+
+@media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .image-wrapper { width: 300px; height: 300px; margin: 0 auto; }
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+#typewriter::after {
+    content: "|";
+    margin-left: 5px;
+    color: var(--accent);
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* On s'assure que le titre a une hauteur minimale pour éviter que la page ne saute au chargement */
+h1 {
+    min-height: 1.2em;
+}
+#typewriter::after {
+    content: "|";
+    margin-left: 5px;
+    color: var(--accent);
+    animation: blink 0.7s infinite;
+}
+.project-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.project-img-container {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bandeau "Cliquer pour en savoir plus" */
+.overlay-more {
+    position: absolute;
+    bottom: -50px; /* Caché par défaut */
+    left: 0;
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: 0.3s ease;
+}
+
+/* Animation au survol */
+.project-card:hover .overlay-more {
+    bottom: 0;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.1);
+    filter: brightness(0.8);
+    width: 100%;
+    height: 200px; /* Force une hauteur plus petite et uniforme */
+    object-fit: cover;
+    transition: 0.5s;
+
+}
+
+.moodboard {
+    display: grid;
+    /* Change 250px par 180px ou 200px pour réduire la taille de base */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 30px;
+    padding: 40px 20px;
+    background: #f0ede9; 
+    border-radius: 30px;
+    margin-top: 40px;
+}
+
+.pinned-item {
+    position: relative;
+    background: white;
+    padding: 10px; /* Moins de bordure blanche */
+    padding-bottom: 30px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    
+    /* AJOUTE CES DEUX LIGNES : */
+    max-width: 220px; /* Taille maximale de l'affiche */
+    margin: 0 auto;   /* Centre l'affiche dans sa colonne */
+}
+
+.tape {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 100px;
+    height: 30px;
+    background: rgba(211, 196, 171, 0.3); /* Couleur ruban adhésif */
+    backdrop-filter: blur(2px);
+    z-index: 10;
+}
+
+.pinned-item:nth-child(odd) { transform: rotate(-2deg); }
+.pinned-item:nth-child(even) { transform: rotate(1.5deg); }
+.tape {
+    position: absolute;
+    top: -10px; /* Un peu plus bas */
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;  /* Réduit de 100px à 60px */
+    height: 20px; /* Réduit de 30px à 20px */
+    background: rgba(211, 196, 171, 0.3);
+    backdrop-filter: blur(2px);
+    z-index: 10;
+}
+.moodboard {
+    display: flex; /* On passe en flex pour mieux contrôler l'alignement */
+    flex-wrap: wrap; /* Pour qu'elles aillent à la ligne si besoin */
+    justify-content: center; /* Centre les affiches */
+    gap: 40px;
+    padding: 40px;
+    background: #f0ede9; 
+    border-radius: 30px;
+    max-width: 900px; /* Empêche le moodboard d'être trop large */
+    margin: 40px auto; /* Centre le moodboard sur la page */
+}
+.pinned-item img {
+    width: 150px; /* Force la largeur à 150 pixels */
+    height: auto; /* Garde les bonnes proportions */
+    display: block;
+}
+.pinned-item {
+    position: relative;
+    background: white;
+    padding: 12px;
+    padding-bottom: 35px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: fit-content;
+    margin: 0 auto;
+}
+
+/* 2. L'animation pour les affiches impaires (1, 3...) */
+.pinned-item:nth-child(odd) {
+    animation: float 4s ease-in-out infinite !important;
+}
+
+/* 3. L'animation pour les affiches paires (2, 4...) */
+.pinned-item:nth-child(even) {
+    animation: float-alt 5s ease-in-out infinite !important;
+}
+
+/* 4. On fige au survol */
+.pinned-item:hover {
+    animation-play-state: paused !important;
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 100;
+}
+
+
+.tape {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 50px;  /* Petit ruban */
+    height: 15px;
+    background: rgba(211, 196, 171, 0.4); /* Couleur beige/transparent */
+    backdrop-filter: blur(1px);
+    z-index: 10;
+}
+.moodboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Les met au centre */
+    gap: 30px; /* Espace entre les affiches */
+    padding: 30px;
+    max-width: 800px; /* Limite la largeur de la zone grise */
+    margin: 20px auto;
+}
+.priority-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.priority-item:hover {
+    border-color: var(--accent);
+    transform: translateX(5px);
+}
+
+/* Style de l'icône horloge */
+.icon-clock {
+    font-size: 1.5rem;
+    background: #fdfaf6; /* Couleur de fond légère */
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}.project-priorities {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Style de chaque ligne */
+.priority-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.priority-item:hover {
+    transform: translateX(10px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+/* Style de l'icône */
+.priority-icon {
+    font-size: 1.6rem;
+    min-width: 50px;
+    height: 50px;
+    background: var(--bg-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+/* Ajustement du texte à l'intérieur */
+.priority-item p {
+    margin: 0;
+    color: var(--text-sub);
+    font-size: 0.95rem;
+}
+
+.priority-item strong {
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 2px;
+}
+@keyframes float {
+    0% { transform: rotate(-2deg) translateY(0px); }
+    50% { transform: rotate(-1deg) translateY(-5px); }
+    100% { transform: rotate(-2deg) translateY(0px); }
+}
+
+@keyframes float-alt {
+    0% { transform: rotate(1.5deg) translateY(0px); }
+    50% { transform: rotate(2.5deg) translateY(-5px); }
+    100% { transform: rotate(1.5deg) translateY(0px); }
+}
+.project-layout-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; /* Texte à gauche, Affiches à droite (un peu plus large) */
+    gap: 40px;
+    align-items: start;
+    padding: 60px 20px;
+}
+
+/* Grille des affiches à droite */
+.moodboard-side {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes d'affiches */
+    gap: 20px;
+    background: #f0ede9;
+    padding: 30px;
+    border-radius: 30px;
+}
+
+/* Taille adaptée pour les petites affiches de côté */
+.moodboard-side .pinned-item img {
+    width: 140px; /* On réduit un peu pour que ça tienne à deux */
+    height: auto;
+    display: block;
+}
+
+/* Pour les mobiles : on remet tout l'un sous l'autre */
+@media (max-width: 900px) {
+    .project-layout-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .moodboard-side {
+        margin-top: 30px;
+    }
+}.moodboard-side .pinned-item img {
+    width: 170px; /* On augmente ici pour agrandir l'image */
+    height: auto;
+    display: block;
+}
+.project-layout-wrapper {
+    display: grid;
+    /* On donne un peu plus de place aux images (1.5fr au lieu de 1.2fr) */
+    grid-template-columns: 1fr 1.5fr; 
+    gap: 30px;
+    align-items: start;
+    padding: 60px 20px;
+}
+.phone-mockup {
+    width: 280px;
+    height: 560px;
+    background: #111;
+    border: 12px solid #333;
+    border-radius: 40px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: black;
+}
+
+.phone-screen video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Pour que la vidéo remplisse bien l'écran */
+}
+.project-card-link {
+    display: block !important; /* Force l'affichage du lien */
+    position: relative;        /* Permet d'utiliser le z-index */
+    z-index: 5;               /* Passe au dessus des autres éléments */
+    text-decoration: none;
+    cursor: pointer !important;
+}
+
+.project-card {
+    pointer-events: none; /* Désactive les clics sur la div pour qu'ils traversent vers le lien <a> */
+}
+
+.project-card-link * {
+    pointer-events: auto; /* Réactive les clics pour tout ce qui est à l'intérieur du lien */
+}
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 2. On rend le lien prioritaire et on affiche la "main" */
+.project-card-link {
+    display: block !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    position: relative;
+    z-index: 10; /* Passe au-dessus du reste */
+    cursor: pointer !important;
+}
+
+/* 3. On empêche les éléments internes de bloquer le clic */
+.project-card {
+    pointer-events: none; /* Le clic traverse la carte pour toucher le lien <a> */
+    height: 100%;
+}
+
+/* 4. On réactive la détection du survol pour garder tes animations */
+.project-card-link:hover .project-card {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+}
+.project-card-link {
+    display: block !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    position: relative !important;
+    z-index: 99 !important; /* Passe au-dessus de tout */
+    cursor: pointer !important;
+}
+
+/* On s'assure que la carte laisse passer le clic au lien */
+.project-card {
+    pointer-events: none !important; 
+}
+
+/* On réactive le clic sur les textes et images pour qu'ils soient interactifs */
+.project-card-content, 
+.project-info, 
+.project-img, 
+.overlay-more, 
+h3, p, span {
+    pointer-events: auto !important;
+}
+.project-card-link[href*="reel"]:hover .project-card {
+    animation: phone-shake 0.5s ease-in-out;
+}
+
+@keyframes phone-shake {
+    0%, 100% { transform: translateY(-10px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(2deg); }
+    75% { transform: translateY(-10px) rotate(-2deg); }
+}.reels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    justify-items: center;
+    width: 100%;
+}
+
+/* On réduit un peu la taille des téléphones pour qu'ils rentrent côte à côte */
+.phone-mockup {
+    width: 240px; 
+    height: 480px;
+    background: #1a1a1a;
+    border: 10px solid #333;
+    border-radius: 35px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* On ajuste la mise en page globale pour laisser plus de place aux vidéos */
+.project-layout-wrapper {
+    display: flex;
+    flex-direction: column; /* Texte en haut, vidéos en bas */
+    gap: 50px;
+    padding: 60px 20px;
+}
+
+.project-info-column {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.project-intro {
+    font-size: 1.15rem;
+    color: var(--text-sub);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    border-left: 3px solid var(--accent); /* Petite barre violette sur le côté */
+    padding-left: 20px;
+    font-style: italic;
+}
+
+.project-intro strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+.project-intro-standard {
+    margin-bottom: 35px;
+}
+
+.project-intro-standard p {
+    font-size: 1.1rem; /* Taille standard pour la lisibilité */
+    color: var(--text-sub); /* Même couleur grise que tes autres descriptions */
+    line-height: 1.7;
+    margin: 0;
+}
+
+.project-intro-standard strong {
+    color: var(--text-main); /* On garde le gras pour faire ressortir les mots-clés */
+    font-weight: 700;
+}
+.poster-display {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.project-main-image {
+    width: 100%;
+    max-width: 450px; /* Taille idéale pour une affiche */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-main-image:hover {
+    transform: scale(1.02);
+    /* Lueur rose/violette qui rappelle le fluo au survol */
+    box-shadow: 0 0 25px rgba(188, 19, 254, 0.5); 
+}
+.phone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'image remplit tout l'écran sans se déformer */
+    border-radius: 25px;
+}
+.project-stats-container {
+    margin: 50px 0;
+    background: rgba(255, 255, 255, 0.03); /* Un fond très léger */
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: var(--card-bg); /* Utilise la couleur de tes cartes de l'accueil */
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.stat-card h4 {
+    color: var(--accent); /* Ta couleur violette */
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+}
+.project-visuals-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Permet de passer à la ligne sur petit écran */
+    justify-content: center; /* Centre horizontalement */
+    align-items: flex-start;
+    gap: 40px; /* Espace entre l'affiche et la photo */
+    margin: 50px auto;
+    width: 100%;
+    max-width: 1100px; /* Empêche que ce soit trop large */
+}
+
+/* Chaque bloc image + texte */
+.visual-item {
+    flex: 1;
+    min-width: 300px; /* Taille minimum pour éviter d'être trop petit */
+    max-width: 450px; /* Taille maximum identique pour l'harmonie */
+    text-align: center;
+}
+
+.project-main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.project-main-image:hover {
+    transform: translateY(-10px);
+}
+
+/* Légende sous les photos */
+.visual-caption {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    font-style: italic;
+}
+.visuals-overlap-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 0;
+    margin: 40px auto;
+    max-width: 900px;
+    height: 600px; /* On fixe une hauteur pour l'effet de superposition */
+}
+
+.visual-box {
+    position: absolute;
+    transition: all 0.5s ease;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* L'affiche : à gauche et un peu plus grande */
+.main-poster {
+    width: 380px;
+    z-index: 2;
+    left: 10%;
+    transform: rotate(-2deg); /* Petit effet de rotation pour le côté créatif */
+}
+
+/* La photo : à droite, un peu plus petite et en arrière-plan */
+.secondary-photo {
+    width: 320px;
+    z-index: 1;
+    right: 15%;
+    top: 20%;
+    transform: rotate(3deg);
+    filter: brightness(0.8); /* Légèrement plus sombre pour faire ressortir l'affiche */
+}
+
+.visual-box img {
+    width: 100%;
+    display: block;
+}
+
+/* Les badges (petits textes sur les images) */
+.badge {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: var(--accent);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Interaction au survol */
+.visual-box:hover {
+    z-index: 10;
+    transform: scale(1.05) rotate(0deg);
+    filter: brightness(1);
+}
+
+/* Responsive : On les remet l'un sous l'autre sur mobile */
+@media (max-width: 768px) {
+    .visuals-overlap-container {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        gap: 30px;
+    }
+    .visual-box {
+        position: relative;
+        left: 0 !important;
+        right: 0 !important;
+        top: 0 !important;
+        width: 90%;
+        transform: none !important;
+    }
+}
+.project-header-flex {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+/* On s'assure que le texte prend 45% et les images 55% */
+.project-header-flex .project-info-column { flex: 0.45; }
+.project-header-flex .visuals-overlap-container { 
+    flex: 0.55; 
+    height: 500px; /* On réduit un peu la hauteur pour ce mode */
+    margin: 0;
+}
+
+/* Espacement entre les grandes sections */
+.project-stats-section, .project-stories-section {
+    margin-top: 100px;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+/* Correction pour mobile */
+@media (max-width: 968px) {
+    .project-header-flex {
+        flex-direction: column;
+    }
+    .visuals-overlap-container {
+        height: auto;
+        display: block;
+    }
+    .visual-box {
+        position: relative !important;
+        width: 100% !important;
+        left: 0 !important;
+        margin-bottom: 20px;
+    }
+}
+.visuals-overlap-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    margin: 0;
+    flex: 0.55; 
+    height: 450px; /* Hauteur réduite pour que ça ne pousse pas tout vers le bas */
+}
+
+/* L'affiche : on passe de 380px à 280px */
+.main-poster {
+    width: 280px; 
+    z-index: 2;
+    left: 15%; /* Ajuste la position pour bien centrer le groupe */
+    transform: rotate(-2deg);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Petit bord pour la finition */
+}
+
+/* La photo : on passe de 320px à 240px */
+.secondary-photo {
+    width: 240px;
+    z-index: 1;
+    right: 15%;
+    top: 15%;
+    transform: rotate(3deg);
+    filter: brightness(0.8);
+}
+
+/* On s'assure que les images ne débordent pas */
+.visual-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Ajustement du responsive pour que ce ne soit pas trop grand sur tablette */
+@media (max-width: 1100px) {
+    .main-poster { width: 250px; }
+    .secondary-photo { width: 210px; }
+}
+.projects-grid {
+    display: grid;
+    /* Crée 3 colonnes égales. Si l'écran est petit, elles passent l'une sous l'autre */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Espace entre les cartes */
+    padding: 20px 0;
+}
+
+/* Style de chaque carte projet */
+.project-card {
+    text-decoration: none;
+    color: inherit;
+    background: var(--card-bg); /* Utilise ta couleur de fond de carte */
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project-image-wrapper {
+    width: 100%;
+    height: 200px; /* Hauteur fixe pour que toutes les cartes soient égales */
+    overflow: hidden;
+}
+
+.project-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'image remplit la zone sans se déformer */
+}
+
+.project-card-info {
+    padding: 20px;
+}
+
+.project-card-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.project-card-info p {
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    margin: 0;
+}
+.project-layout-wrapper {
+    display: flex;
+    align-items: flex-start; /* Aligne le texte en haut */
+    gap: 60px;
+    margin-top: 50px;
+    padding-bottom: 80px;
+}
+
+/* Colonne de texte */
+.project-info-column {
+    flex: 0.45; /* Prend un peu moins de la moitié */
+}
+
+/* La grille d'affiches à droite */
+.moodboard-side {
+    flex: 0.55; /* Prend un peu plus de la moitié */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes d'affiches */
+    gap: 30px;
+    position: relative;
+}
+
+/* Style de chaque affiche avec l'effet de scotch */
+.pinned-item {
+    position: relative;
+    background: #1a1a1a;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.pinned-item:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 10;
+}
+
+/* Rotation aléatoire pour l'effet "épinglé" */
+.pinned-item:nth-child(odd) { transform: rotate(-2deg); }
+.pinned-item:nth-child(even) { transform: rotate(2deg); }
+
+.pinned-item img {
+    width: 100%;
+    display: block;
+    border-radius: 2px;
+}
+
+/* Le Scotch */
+.tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border-left: 2px solid rgba(255,255,255,0.1);
+    border-right: 2px solid rgba(255,255,255,0.1);
+    z-index: 5;
+}
+
+/* Mobile : tout mettre sur une colonne */
+@media (max-width: 1024px) {
+    .project-layout-wrapper {
+        flex-direction: column;
+    }
+    .moodboard-side {
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+.project-layout-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    margin-top: 50px;
+    padding-bottom: 80px;
+}
+
+/* Texte à gauche */
+.project-info-column {
+    flex: 0.45;
+}
+
+/* Grille d'affiches à droite */
+.moodboard-side {
+    flex: 0.55;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+    gap: 40px; /* Espace entre les affiches */
+    align-items: center;
+}
+
+/* Chaque bloc affiche (sans contour noir) */
+.pinned-item {
+    position: relative;
+    background: transparent; /* Supprime le fond noir */
+    padding: 0;             /* Supprime l'espace intérieur */
+    border: none;           /* Supprime toute bordure */
+    transition: transform 0.3s ease;
+}
+
+.pinned-item img {
+    width: 100%;
+    display: block;
+    border-radius: 5px; /* Optionnel : un léger arrondi pour la douceur */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* Ombre légère pour décoller du fond */
+}
+
+/* Le Scotch (plus discret) */
+.tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 90px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.15); /* Couleur ruban adhésif */
+    backdrop-filter: blur(2px);
+    z-index: 5;
+}
+
+/* Effet au survol */
+.pinned-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+/* Mobile */
+@media (max-width: 968px) {
+    .project-layout-wrapper {
+        flex-direction: column;
+    }
+    .moodboard-side {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+    }
+}
+
+    /* On utilise GRID pour séparer la page en deux colonnes strictes */
+    .project-layout-wrapper {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important; /* 50% texte / 50% images */
+        gap: 50px !important;
+        max-width: 1200px !important;
+        margin: 60px auto !important;
+        padding: 0 20px !important;
+        align-items: start !important;
+    }
+
+    /* Le bloc de texte */
+    .project-info-column {
+        text-align: left !important;
+    }
+
+    /* Le bloc qui contient les 4 images */
+    .moodboard-side {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important; /* 2 colonnes d'images */
+        grid-template-rows: auto auto !important;
+        gap: 20px !important;
+        min-height: 500px !important; /* Force une hauteur pour être sûr qu'il existe */
+    }
+
+    /* Nettoyage des items */
+    .pinned-item {
+        position: relative !important;
+        display: block !important;
+        background: transparent !important;
+    }
+
+    /* Force l'image à être visible */
+    .pinned-item img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        background-color: #222; /* Rectangle sombre si l'image est manquante */
+    }
+
+    /* Le scotch */
+    .tape {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        z-index: 10;
+    }
+
+    /* Mobile : repasse sur une seule colonne */
+    @media (max-width: 850px) {
+        .project-layout-wrapper {
+            grid-template-columns: 1fr !important;
+        }
+    }
+.moodboard-side img {
+    display: block !important;
+    min-height: 200px !important; /* Force une hauteur minimum pour voir si le bloc apparaît */
+    background-color: #333; /* Si l'image ne charge pas, tu verras un rectangle gris */
+}
+
+.moodboard-side {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
